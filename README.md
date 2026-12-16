@@ -8,6 +8,7 @@ Mon portfolio, et de quoi aider les stagiaires à créer le leur. Tout est en HT
 | --- | --- |
 | [mathieuburnat.github.io](https://mathieuburnat.github.io/) | Mon portfolio : projets, parcours, compétences et contact |
 | [/prompt/](https://mathieuburnat.github.io/prompt/) | Le prompt à copier dans une IA pour créer son propre portfolio |
+| [/prompt/link/](https://mathieuburnat.github.io/prompt/link/) | Le guide pour publier son site sur GitHub, étape par étape |
 | [/modele/](https://mathieuburnat.github.io/modele/) | Le modèle de portfolio vide, pour le remplir à la main |
 
 ## Stagiaires : crée ton portfolio
@@ -26,7 +27,7 @@ Choisis ta méthode.
 2. Ouvre le dossier `modele` dans ton éditeur de code.
 3. Cherche `MODIFIE` dans `index.html` et change les textes.
 
-**Mets ton site en ligne**
+**Mets ton site en ligne** ([guide détaillé](https://mathieuburnat.github.io/prompt/link/))
 
 1. Sur GitHub, crée un dépôt **public** nommé `ton-pseudo.github.io`.
 2. Clique sur **Add file**, puis **Upload files**.
@@ -57,7 +58,7 @@ Page 404 ? Vérifie que `index.html` est à la racine du dépôt, puis que la so
 | `script.js` | Les interactions, dont le mode **Inspecter** qui montre les balises HTML |
 | `media/` | Les images : la tasse animée (`cafe.gif`), sa version immobile (`cafe.png`) et les aperçus des projets (`projet-*.jpg`) |
 | `police.woff2` | La police Martian Mono (licence dans `police-licence.txt`) |
-| `prompt/` | La page du prompt |
+| `prompt/` | La page du prompt, et le guide de publication dans `link/` |
 | `modele/` | Le modèle pour les stagiaires |
 
 Chaque modification envoyée sur la branche `main` met le site à jour automatiquement.
