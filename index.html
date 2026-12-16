@@ -1,0 +1,360 @@
+<!DOCTYPE html> <!-- Annonce au navigateur : ceci est une page HTML moderne -->
+<html lang="fr"> <!-- Début de la page, en français -->
+
+<!-- ========== LA TÊTE : des informations sur la page, invisibles à l'écran ========== -->
+<head> <!-- Début de la tête -->
+  <meta charset="UTF-8"> <!-- Permet d'afficher les accents : é, à, ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adapte la page à la largeur du téléphone -->
+  <title>Mathieu Burnat, responsable du LEIT à l'EPFL</title> <!-- Le texte affiché dans l'onglet du navigateur -->
+  <meta name="description" content="Portfolio de Mathieu Burnat, développeur, formateur et responsable du Laboratoire-École-Informatique (LEIT) de l'EPFL."> <!-- Le résumé affiché par Google -->
+  <link rel="icon" href="cafe.png"> <!-- La petite image de l'onglet -->
+  <link rel="stylesheet" href="style.css"> <!-- Relie la page au fichier CSS -->
+  <script src="script.js" defer></script> <!-- Relie la page au JavaScript ; defer = attendre que la page soit lue -->
+</head> <!-- Fin de la tête -->
+
+<!-- ========== LE CORPS : tout ce qu'on voit à l'écran ========== -->
+<body> <!-- Début du corps -->
+
+  <!-- ========== LE MENU ========== -->
+  <header class="menu"> <!-- Début de l'en-tête ; class sert à le retrouver dans le CSS -->
+    <a href="#projets">Projets</a> <!-- Lien vers l'élément qui a id="projets" -->
+    <a href="#apprentis">Avec les apprentis</a> <!-- Lien vers l'élément qui a id="apprentis" -->
+    <a href="#parcours">Parcours</a> <!-- Lien vers l'élément qui a id="parcours" -->
+    <a href="#competences">Compétences</a> <!-- Lien vers l'élément qui a id="competences" -->
+    <a href="#contact">Contact</a> <!-- Lien vers l'élément qui a id="contact" -->
+    <button id="inspecter" type="button" aria-pressed="false">Inspecter</button> <!-- Bouton du mode inspection, géré par script.js -->
+  </header> <!-- Fin de l'en-tête -->
+
+  <main> <!-- Début du contenu principal -->
+
+    <!-- ========== L'ACCUEIL ========== -->
+    <section class="accueil"> <!-- Début de l'accueil -->
+      <div> <!-- Colonne de gauche : le texte -->
+        <h1>Mathieu<br>Burnat</h1> <!-- Le nom ; br = retour à la ligne -->
+        <p class="metier">Développeur, formateur et responsable du Laboratoire-École-Informatique (LEIT) de l'EPFL</p> <!-- Le métier, en une ligne -->
+        <!-- La présentation, en quelques phrases -->
+        <p class="accroche">Je transforme la caféine en code, puis le code en cours. Au LEIT, les apprentis apprennent le métier en créant des outils que d'autres utilisent vraiment. En parallèle, je suis les cours du brevet de formateur pour adultes.</p>
+      </div> <!-- Fin de la colonne de gauche -->
+      <picture> <!-- Une image avec plusieurs versions : le navigateur choisit -->
+        <source media="(prefers-reduced-motion: reduce)" srcset="cafe.png"> <!-- Version immobile, pour les personnes qui ont désactivé les animations -->
+        <img class="photo" src="cafe.gif" width="512" height="512" alt="Une tasse de café en pixel art, dont la vapeur est faite de symboles de code"> <!-- Le GIF animé ; alt = description pour les personnes aveugles -->
+      </picture> <!-- Fin de l'image -->
+    </section> <!-- Fin de l'accueil -->
+
+    <!-- ========== PROJETS ========== -->
+    <section id="projets" class="section"> <!-- Début de la section ; id = cible du lien du menu -->
+      <h2>Projets</h2> <!-- Titre de la section -->
+      <div class="cadres"> <!-- Début de la grille de cadres -->
+
+        <article class="cadre"> <!-- Début du cadre : Calendrier de l'avent du LEIT -->
+          <img class="apercu" src="projet-avent.jpg" width="960" height="600" alt="Page d'accueil du calendrier, avec un sapin en caractères et des cadeaux en pixel art"> <!-- L'aperçu du projet -->
+          <div class="legende"> <!-- Début du texte -->
+            <h3>Calendrier de l'avent du LEIT</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Un défi informatique s'ouvre à minuit chaque jour ouvrable, du 1er au 24 décembre : réseau, Linux, Windows, scripts, sécurité, hardware. On trouve le flag, on valide sa case, et la solution arrive le lendemain.</p>
+            <p class="outils">Réalisé par des apprentis, jouable sans compte</p> <!-- L'information en plus, en gris -->
+            <p><a href="https://advent.leit.be/">Relever le défi du jour</a></p> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin du texte -->
+        </article> <!-- Fin du cadre : Calendrier de l'avent du LEIT -->
+
+        <article class="cadre"> <!-- Début du cadre : Aptitude -->
+          <img class="apercu" src="projet-aptitude.jpg" width="960" height="600" alt="Page d'accueil du test Aptitude, avec un paysage de montagnes dessiné au trait"> <!-- L'aperçu du projet -->
+          <div class="legende"> <!-- Début du texte -->
+            <h3>Aptitude</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Le test en ligne des futurs apprentis en informatique. Il ne demande aucun prérequis : ce qui compte, c'est leur façon de réfléchir, de chercher et de ne rien lâcher.</p>
+            <p class="outils">Avec un espace dédié aux formateurs</p> <!-- L'information en plus, en gris -->
+            <p><a href="https://aptitude.leit.be/">Découvrir Aptitude</a></p> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin du texte -->
+        </article> <!-- Fin du cadre : Aptitude -->
+
+        <article class="cadre large"> <!-- Début du cadre : Le GitHub du laboratoire ; large = toute la largeur -->
+          <img class="apercu" src="projet-github.jpg" width="960" height="600" alt="Liste des cinq dépôts publics du laboratoire"> <!-- L'aperçu du projet -->
+          <div class="legende"> <!-- Début du texte -->
+            <h3>Le GitHub du laboratoire</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Le laboratoire partage son travail en public : un TP Wireshark qui se lance en une commande Docker, une sélection de portfolios d'apprentis de première année, et un manuel joliment nommé rtfm.</p>
+            <p class="outils">Cinq dépôts publics</p> <!-- L'information en plus, en gris -->
+            <p><a href="https://github.com/laboratoire-it">Explorer les dépôts</a></p> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin du texte -->
+        </article> <!-- Fin du cadre : Le GitHub du laboratoire -->
+
+      </div> <!-- Fin de la grille -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== AVEC LES APPRENTIS ========== -->
+    <section id="apprentis" class="section"> <!-- Début de la section ; id = cible du lien du menu -->
+      <h2>Avec les apprentis</h2> <!-- Titre de la section -->
+      <div class="cadres"> <!-- Début de la grille de cadres -->
+
+        <article class="cadre"> <!-- Début du cadre : Challengers -->
+          <img class="apercu" src="projet-challengers.jpg" width="960" height="600" alt="Classement des participants selon leurs étoiles"> <!-- L'aperçu du projet -->
+          <div class="legende"> <!-- Début du texte -->
+            <h3>Challengers</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Un classement qui transforme l'entraînement en jeu : les apprentis accumulent des étoiles et des badges, et voient leur progression en un coup d'œil.</p>
+            <p class="outils">De la première à la quatrième année</p> <!-- L'information en plus, en gris -->
+            <p><a href="https://challengers.dadolab.ch/">Voir le classement</a></p> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin du texte -->
+        </article> <!-- Fin du cadre : Challengers -->
+
+        <article class="cadre"> <!-- Début du cadre : Roue des prénoms -->
+          <img class="apercu" src="projet-roue.jpg" width="960" height="600" alt="Roue colorée avec des prénoms et un bouton Tourner"> <!-- L'aperçu du projet -->
+          <div class="legende"> <!-- Début du texte -->
+            <h3>Roue des prénoms</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>La boîte à outils de toute personne qui anime un cours : tirer un prénom, former des groupes, fixer un ordre de passage, lancer un minuteur ou compter les points.</p>
+            <p class="outils">Huit outils sur une seule page</p> <!-- L'information en plus, en gris -->
+            <p><a href="https://roue.dadolab.ch/">Lancer la roue</a></p> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin du texte -->
+        </article> <!-- Fin du cadre : Roue des prénoms -->
+
+        <article class="cadre large"> <!-- Début du cadre : Journal de Bord du Capitaine ; large = toute la largeur -->
+          <img class="apercu" src="projet-journal.jpg" width="960" height="600" alt="Page du journal, avec un bateau pirate en pixel art au coucher du soleil"> <!-- L'aperçu du projet -->
+          <div class="legende"> <!-- Début du texte -->
+            <h3>Journal de Bord du Capitaine</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Le carnet de route d'un projet DevOps mené avec les apprentis. Une équipe infra et une équipe dev montent leur propre GitLab, sécurisent les accès SSH et branchent leur application sur PostgreSQL. Les réussites y sont racontées, les naufrages aussi.</p>
+            <p class="outils">GitLab, Docker, SSH, Cloudflare, PostgreSQL, TSX</p> <!-- L'information en plus, en gris -->
+            <p><a href="https://news.leit.be/">Embarquer avec l'équipage</a></p> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin du texte -->
+        </article> <!-- Fin du cadre : Journal de Bord du Capitaine -->
+
+      </div> <!-- Fin de la grille -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== AUTRES PROJETS ========== -->
+    <section id="autres" class="section"> <!-- Début de la section -->
+      <h2>Autres projets</h2> <!-- Titre de la section -->
+      <ul> <!-- Début de la liste -->
+
+        <li class="ligne"> <!-- Début : E-warranty sur blockchain -->
+          <p class="repere">06.2022</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>E-warranty sur blockchain</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Une preuve de concept pour gérer la garantie électronique d'un produit enregistré dans une blockchain. Prix du meilleur travail de diplôme.</p>
+            <p class="outils">NestJS, Vue, BigchainDB, Prisma</p> <!-- Les technologies utilisées -->
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : E-warranty sur blockchain -->
+
+        <li class="ligne"> <!-- Début : Paris en ligne et NFT -->
+          <p class="repere">01.2023 – 05.2023</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Paris en ligne et NFT</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Un smart contract de paris, et l'application web qui dialogue avec lui.</p>
+            <p class="outils">Solidity, Nuxt</p> <!-- Les technologies utilisées -->
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Paris en ligne et NFT -->
+
+        <li class="ligne"> <!-- Début : Boutique en ligne -->
+          <p class="repere">04.2024 – 08.2024</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Boutique en ligne</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Conception et développement d'un site e-commerce.</p>
+            <p class="outils">Next.js</p> <!-- Les technologies utilisées -->
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Boutique en ligne -->
+
+        <li class="ligne"> <!-- Début : Antpire -->
+          <p class="repere">Sur GitHub</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Antpire</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Une simulation de colonie de fourmis.</p>
+            <p class="outils">C#</p> <!-- Les technologies utilisées -->
+            <a href="https://github.com/CPNV-ES/Antpire">Voir le code d'Antpire</a> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Antpire -->
+
+        <li class="ligne"> <!-- Début : api-client-bc -->
+          <p class="repere">Sur GitHub</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>api-client-bc</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Une API pour expérimenter avec le pilote JavaScript de BigchainDB.</p>
+            <p class="outils">TypeScript</p> <!-- Les technologies utilisées -->
+            <a href="https://github.com/MathieuBurnat/api-client-bc">Voir le code d'api-client-bc</a> <!-- Le lien ; href = l'adresse de destination -->
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : api-client-bc -->
+
+      </ul> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== PARCOURS ========== -->
+    <section id="parcours" class="section"> <!-- Début de la section ; id = cible du lien du menu -->
+      <h2>Parcours</h2> <!-- Titre de la section -->
+      <ul> <!-- Début de la liste -->
+
+        <li class="ligne"> <!-- Début : Responsable du Laboratoire-École-Informatique (LEIT) -->
+          <p class="repere">En cours</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Responsable du Laboratoire-École-Informatique (LEIT)</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>EPFL, École polytechnique fédérale de Lausanne.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Responsable du Laboratoire-École-Informatique (LEIT) -->
+
+        <li class="ligne"> <!-- Début : Brevet de formateur pour adultes -->
+          <p class="repere">08.2025 – en cours</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Brevet de formateur pour adultes</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Cours suivis en parallèle de mon activité.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Brevet de formateur pour adultes -->
+
+        <li class="ligne"> <!-- Début : Enseignant de cours interentreprises -->
+          <p class="repere">08.2025 – en cours</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Enseignant de cours interentreprises</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Cours donnés pour le module 106.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Enseignant de cours interentreprises -->
+
+        <li class="ligne"> <!-- Début : Formateur développeur -->
+          <p class="repere">01.2025 – en cours</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Formateur développeur</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Groupement de l'Informatique.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Formateur développeur -->
+
+        <li class="ligne"> <!-- Début : Responsable d'une équipe d'apprentis -->
+          <p class="repere">08.2024 – en cours</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Responsable d'une équipe d'apprentis</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Encadrement d'une junior team et d'une équipe ICT-START.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Responsable d'une équipe d'apprentis -->
+
+        <li class="ligne"> <!-- Début : Développeur formateur -->
+          <p class="repere">08.2024 – 12.2024</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Développeur formateur</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Micro Informatic System.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Développeur formateur -->
+
+        <li class="ligne"> <!-- Début : Responsable de TPI -->
+          <p class="repere">05.2023 et 05.2025</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Responsable de TPI</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Rédaction du cahier des charges d'un travail pratique, puis supervision et suivi du projet de fin de CFC.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Responsable de TPI -->
+
+        <li class="ligne"> <!-- Début : Service civil -->
+          <p class="repere">10.2022 – 07.2023</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Service civil</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Service long.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Service civil -->
+
+        <li class="ligne"> <!-- Début : Développeur à 60 % -->
+          <p class="repere">08.2022 – 06.2023</p> <!-- La date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Développeur à 60 %</h3> <!-- Le titre -->
+            <!-- La description -->
+            <p>Iomedia.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Développeur à 60 % -->
+
+      </ul> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== COMPÉTENCES ========== -->
+    <section id="competences" class="section"> <!-- Début de la section ; id = cible du lien du menu -->
+      <h2>Compétences</h2> <!-- Titre de la section -->
+      <dl> <!-- Début de la liste : un terme, puis sa définition -->
+        <div class="ligne"> <!-- Début de la ligne : Web -->
+          <dt class="repere">Web</dt> <!-- Le terme, à gauche -->
+          <dd class="details">HTML, CSS, JavaScript, PHP</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Frameworks -->
+          <dt class="repere">Frameworks</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Angular, Vue / Nuxt, React / Next.js, Laravel, NestJS</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Langages -->
+          <dt class="repere">Langages</dt> <!-- Le terme, à gauche -->
+          <dd class="details">C#, C++, Ruby, Java, Visual Basic</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Styles -->
+          <dt class="repere">Styles</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Tailwind, Bootstrap, Sass</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Bases de données -->
+          <dt class="repere">Bases de données</dt> <!-- Le terme, à gauche -->
+          <dd class="details">MySQL, SQL Server, MongoDB</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Blockchain -->
+          <dt class="repere">Blockchain</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Web3, Solidity, MetaMask, WalletConnect</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Gestion de projet -->
+          <dt class="repere">Gestion de projet</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Git, GitHub, GitLab, Atlassian, iceScrum, Notion</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Systèmes -->
+          <dt class="repere">Systèmes</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Linux, Windows, Arduino, support niveaux 1 et 2, suite Office</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+      </dl> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== LANGUES ET INTÉRÊTS ========== -->
+    <section id="langues" class="section"> <!-- Début de la section -->
+      <h2>Langues et intérêts</h2> <!-- Titre de la section -->
+      <dl> <!-- Début de la liste : un terme, puis sa définition -->
+        <div class="ligne"> <!-- Début de la ligne : Français -->
+          <dt class="repere">Français</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Langue maternelle</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Anglais -->
+          <dt class="repere">Anglais</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Bonnes connaissances (B1)</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Cybersécurité -->
+          <dt class="repere">Cybersécurité</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Ethical hacking en autoformation et par challenges, depuis avril 2024</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Sciences -->
+          <dt class="repere">Sciences</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Blockchain, intelligence artificielle, robotique</dd> <!-- La définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+      </dl> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section"> <!-- Début du contact -->
+      <h2>Contact</h2> <!-- Titre de la section -->
+      <div class="email"> <!-- Regroupe l'adresse et le bouton -->
+        <a id="email" href="mailto:Mathieu.Burnat@gmail.com">Mathieu.Burnat@gmail.com</a> <!-- mailto ouvre la messagerie -->
+        <button id="copier" type="button">Copier</button> <!-- Bouton géré par script.js -->
+      </div> <!-- Fin du groupe -->
+      <ul class="liens"> <!-- Début de la liste de liens -->
+        <li><a href="https://github.com/MathieuBurnat">GitHub</a></li> <!-- Lien vers GitHub -->
+        <li><a href="https://www.linkedin.com/in/mathieu-burnat">LinkedIn</a></li> <!-- Lien vers LinkedIn -->
+      </ul> <!-- Fin de la liste de liens -->
+    </section> <!-- Fin du contact -->
+
+  </main> <!-- Fin du contenu principal -->
+
+  <!-- ========== LE PIED DE PAGE ========== -->
+  <footer class="pied"> <!-- Début du pied de page -->
+    <p>Mathieu Burnat, Lausanne, <span id="annee"></span></p> <!-- script.js écrit l'année dans le span -->
+  </footer> <!-- Fin du pied de page -->
+
+  <div id="inspecteur" class="inspecteur" hidden></div> <!-- Barre du mode inspection, cachée au départ -->
+
+</body> <!-- Fin du corps -->
+</html> <!-- Fin de la page -->

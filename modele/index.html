@@ -1,0 +1,160 @@
+<!DOCTYPE html> <!-- Annonce au navigateur : ceci est une page HTML moderne -->
+<html lang="fr"> <!-- Début de la page, en français -->
+
+<!-- ========== LA TÊTE : des informations sur la page, invisibles à l'écran ========== -->
+<head> <!-- Début de la tête -->
+  <meta charset="UTF-8"> <!-- Permet d'afficher les accents : é, à, ç -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adapte la page à la largeur du téléphone -->
+  <title>Prénom Nom, portfolio</title> <!-- MODIFIE : le texte affiché dans l'onglet du navigateur -->
+  <meta name="description" content="Portfolio de Prénom Nom, en formation d'informaticien·ne."> <!-- MODIFIE : le résumé affiché par Google -->
+  <link rel="icon" href="photo.jpg"> <!-- La petite image de l'onglet -->
+  <link rel="stylesheet" href="style.css"> <!-- Relie la page au fichier CSS -->
+  <script src="script.js" defer></script> <!-- Relie la page au JavaScript ; defer = attendre que la page soit lue -->
+</head> <!-- Fin de la tête -->
+
+<!-- ========== LE CORPS : tout ce qu'on voit à l'écran ========== -->
+<body> <!-- Début du corps -->
+
+  <!-- ========== LE MENU ========== -->
+  <header class="menu"> <!-- Début de l'en-tête ; class sert à le retrouver dans le CSS -->
+    <a href="#projets">Projets</a> <!-- Lien vers l'élément qui a id="projets" -->
+    <a href="#parcours">Parcours</a> <!-- Lien vers l'élément qui a id="parcours" -->
+    <a href="#competences">Compétences</a> <!-- Lien vers l'élément qui a id="competences" -->
+    <a href="#contact">Contact</a> <!-- Lien vers l'élément qui a id="contact" -->
+    <button id="inspecter" type="button" aria-pressed="false">Inspecter</button> <!-- Bouton du mode inspection, géré par script.js -->
+  </header> <!-- Fin de l'en-tête -->
+
+  <main> <!-- Début du contenu principal -->
+
+    <!-- ========== L'ACCUEIL ========== -->
+    <section class="accueil"> <!-- Début de l'accueil -->
+      <div> <!-- Colonne de gauche : le texte -->
+        <h1>Prénom<br>Nom</h1> <!-- MODIFIE : ton prénom et ton nom ; br = retour à la ligne -->
+        <p class="metier">En formation d'informaticien·ne à Ma Ville</p> <!-- MODIFIE : ce que tu fais, en une ligne -->
+        <!-- MODIFIE : deux ou trois phrases pour te présenter -->
+        <p class="accroche">Dis ici qui tu es, ce que tu aimes construire et ce que tu cherches : un stage, une place d'apprentissage, un premier emploi. Deux ou trois phrases suffisent.</p>
+      </div> <!-- Fin de la colonne de gauche -->
+      <img class="photo" src="photo.jpg" alt="Portrait de Prénom Nom"> <!-- REMPLACE le fichier photo.jpg ; alt = description pour les personnes aveugles -->
+    </section> <!-- Fin de l'accueil -->
+
+    <!-- ========== PROJETS ========== -->
+    <!-- Pour ajouter un projet : copie tout un bloc, de son li d'ouverture à son li de fermeture, et colle-le en dessous -->
+    <section id="projets" class="section"> <!-- Début de la section ; id = cible du lien du menu -->
+      <h2>Projets</h2> <!-- Titre de la section -->
+      <ul> <!-- Début de la liste -->
+
+        <li class="ligne"> <!-- Début : Nom du premier projet -->
+          <p class="repere">MM.AAAA</p> <!-- MODIFIE : la date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Nom du premier projet</h3> <!-- MODIFIE : le titre -->
+            <!-- MODIFIE : la description -->
+            <p>À quoi sert ce projet, pour qui, et ce que tu as fait toi-même.</p>
+            <p class="outils">HTML, CSS, JavaScript</p> <!-- MODIFIE : les technologies utilisées -->
+            <a href="https://github.com/ton-pseudo/ton-projet">Voir le code du premier projet</a> <!-- MODIFIE : href = l'adresse du projet -->
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Nom du premier projet -->
+
+        <li class="ligne"> <!-- Début : Nom du deuxième projet -->
+          <p class="repere">MM.AAAA</p> <!-- MODIFIE : la date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Nom du deuxième projet</h3> <!-- MODIFIE : le titre -->
+            <!-- MODIFIE : la description -->
+            <p>Explique une difficulté que tu as rencontrée et comment tu l'as résolue.</p>
+            <p class="outils">Les outils utilisés</p> <!-- MODIFIE : les technologies utilisées -->
+            <a href="https://github.com/ton-pseudo/ton-projet">Voir le code du deuxième projet</a> <!-- MODIFIE : href = l'adresse du projet -->
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Nom du deuxième projet -->
+
+      </ul> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== PARCOURS ========== -->
+    <!-- Commence par le plus récent : stages, formation, jobs, bénévolat -->
+    <section id="parcours" class="section"> <!-- Début de la section ; id = cible du lien du menu -->
+      <h2>Parcours</h2> <!-- Titre de la section -->
+      <ul> <!-- Début de la liste -->
+
+        <li class="ligne"> <!-- Début : Stage ou formation actuelle -->
+          <p class="repere">MM.AAAA – en cours</p> <!-- MODIFIE : la date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Stage ou formation actuelle</h3> <!-- MODIFIE : le titre -->
+            <!-- MODIFIE : la description -->
+            <p>Le nom de l'entreprise ou de l'école, et ce que tu y fais.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Stage ou formation actuelle -->
+
+        <li class="ligne"> <!-- Début : Expérience précédente -->
+          <p class="repere">MM.AAAA – MM.AAAA</p> <!-- MODIFIE : la date -->
+          <div class="details"> <!-- Début des détails -->
+            <h3>Expérience précédente</h3> <!-- MODIFIE : le titre -->
+            <!-- MODIFIE : la description -->
+            <p>Le nom du lieu, et ce que tu y as appris.</p>
+          </div> <!-- Fin des détails -->
+        </li> <!-- Fin : Expérience précédente -->
+
+      </ul> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== COMPÉTENCES ========== -->
+    <!-- Note seulement ce que tu saurais expliquer en entretien -->
+    <section id="competences" class="section"> <!-- Début de la section ; id = cible du lien du menu -->
+      <h2>Compétences</h2> <!-- Titre de la section -->
+      <dl> <!-- Début de la liste : un terme, puis sa définition -->
+        <div class="ligne"> <!-- Début de la ligne : Web -->
+          <dt class="repere">Web</dt> <!-- Le terme, à gauche -->
+          <dd class="details">HTML, CSS, JavaScript</dd> <!-- MODIFIE : la définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Outils -->
+          <dt class="repere">Outils</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Git, GitHub, Visual Studio Code</dd> <!-- MODIFIE : la définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Systèmes -->
+          <dt class="repere">Systèmes</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Windows, Linux</dd> <!-- MODIFIE : la définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+      </dl> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== LANGUES ET INTÉRÊTS ========== -->
+    <section id="langues" class="section"> <!-- Début de la section -->
+      <h2>Langues et intérêts</h2> <!-- Titre de la section -->
+      <dl> <!-- Début de la liste : un terme, puis sa définition -->
+        <div class="ligne"> <!-- Début de la ligne : Français -->
+          <dt class="repere">Français</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Ton niveau</dd> <!-- MODIFIE : la définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Anglais -->
+          <dt class="repere">Anglais</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Ton niveau</dd> <!-- MODIFIE : la définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+        <div class="ligne"> <!-- Début de la ligne : Intérêts -->
+          <dt class="repere">Intérêts</dt> <!-- Le terme, à gauche -->
+          <dd class="details">Ce qui te passionne en dehors du code</dd> <!-- MODIFIE : la définition, à droite -->
+        </div> <!-- Fin de la ligne -->
+      </dl> <!-- Fin de la liste -->
+    </section> <!-- Fin de la section -->
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section"> <!-- Début du contact -->
+      <h2>Contact</h2> <!-- Titre de la section -->
+      <div class="email"> <!-- Regroupe l'adresse et le bouton -->
+        <a id="email" href="mailto:prenom.nom@example.com">prenom.nom@example.com</a> <!-- MODIFIE les deux adresses ; mailto ouvre la messagerie -->
+        <button id="copier" type="button">Copier</button> <!-- Bouton géré par script.js -->
+      </div> <!-- Fin du groupe -->
+      <ul class="liens"> <!-- Début de la liste de liens -->
+        <li><a href="https://github.com/ton-pseudo">GitHub</a></li> <!-- MODIFIE : l'adresse de ton profil GitHub -->
+        <li><a href="https://www.linkedin.com/in/ton-profil">LinkedIn</a></li> <!-- MODIFIE : l'adresse de ton profil LinkedIn -->
+      </ul> <!-- Fin de la liste de liens -->
+    </section> <!-- Fin du contact -->
+
+  </main> <!-- Fin du contenu principal -->
+
+  <!-- ========== LE PIED DE PAGE ========== -->
+  <footer class="pied"> <!-- Début du pied de page -->
+    <p>Prénom Nom, <span id="annee"></span></p> <!-- script.js écrit l'année dans le span -->
+  </footer> <!-- Fin du pied de page -->
+
+  <div id="inspecteur" class="inspecteur" hidden></div> <!-- Barre du mode inspection, cachée au départ -->
+
+</body> <!-- Fin du corps -->
+</html> <!-- Fin de la page -->

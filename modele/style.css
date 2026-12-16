@@ -1,0 +1,375 @@
+/* ============================================================
+   STYLE.CSS : l'apparence de la page (couleurs, tailles, positions)
+   Une règle CSS se lit ainsi :  qui { quoi: comment; }
+   ============================================================ */
+
+
+/* ---------- 1. LA POLICE ---------- */
+
+@font-face { /* Déclare une police stockée dans notre dossier */
+  font-family: "Martian Mono"; /* Le nom qu'on utilisera plus bas pour l'appeler */
+  src: url("police.woff2") format("woff2"); /* Le fichier à charger et son format */
+  font-weight: 100 800; /* Graisses disponibles : de très fin (100) à très gras (800) */
+  font-stretch: 75% 112.5%; /* Largeurs disponibles : de étroit à large */
+  font-display: swap; /* Affiche une police de secours pendant le chargement */
+} /* Fin de la déclaration */
+
+
+/* ---------- 2. LES VARIABLES : change une couleur ici, elle change partout ---------- */
+
+:root { /* ":root" représente la page entière */
+  --fond: #000000; /* Couleur du fond : noir pur */
+  --texte: #f2f2f2; /* Couleur du texte principal : blanc doux */
+  --discret: #a6a6a6; /* Couleur du texte secondaire : gris */
+  --trait: #333333; /* Couleur des lignes de séparation : gris foncé */
+  --barre: #b3b3b3; /* Couleur de la barre au-dessus des titres */
+  --accent: #9aa8ff; /* Couleur des liens et des boutons : bleu-violet */
+} /* Fin des variables */
+
+
+/* ---------- 3. LES RÉGLAGES DE BASE ---------- */
+
+* { /* L'étoile cible tous les éléments */
+  box-sizing: border-box; /* La largeur inclut les bordures et les marges intérieures */
+  margin: 0; /* Retire les marges ajoutées par le navigateur */
+  padding: 0; /* Retire les marges intérieures ajoutées par le navigateur */
+} /* Fin du réglage global */
+
+html { /* L'élément racine */
+  scroll-behavior: smooth; /* Défilement fluide quand on clique sur le menu */
+} /* Fin de html */
+
+body { /* Tout ce qui est visible */
+  max-width: 68rem; /* Largeur maximale, pour garder des lignes lisibles */
+  margin: 0 auto; /* 0 en haut et en bas, "auto" à gauche et à droite = centré */
+  padding: 0 1.25rem; /* Un peu d'air sur les côtés, utile sur téléphone */
+  background: var(--fond); /* Utilise la variable --fond */
+  color: var(--texte); /* Utilise la variable --texte */
+  font-family: "Martian Mono", Consolas, monospace; /* Notre police, puis deux solutions de secours */
+  font-size: 0.875rem; /* Taille du texte : 14 pixels environ */
+  font-stretch: 80%; /* Version étroite de la police pour le texte courant */
+  line-height: 1.75; /* Espace entre les lignes */
+} /* Fin de body */
+
+ul { /* Les listes */
+  list-style: none; /* Retire les puces */
+} /* Fin des listes */
+
+a { /* Les liens */
+  color: var(--accent); /* En couleur d'accent, pour montrer qu'on peut cliquer */
+  text-underline-offset: 0.3em; /* Éloigne un peu le soulignement du texte */
+} /* Fin des liens */
+
+a:hover { /* Un lien quand la souris passe dessus */
+  color: var(--texte); /* Il devient blanc */
+} /* Fin du survol */
+
+button { /* Les boutons */
+  padding: 0.35rem 0.75rem; /* Espace intérieur : vertical puis horizontal */
+  border: 1px solid var(--accent); /* Bordure fine et pleine */
+  background: transparent; /* Pas de couleur de fond */
+  color: var(--accent); /* Texte en couleur d'accent */
+  font: inherit; /* Reprend la police de la page */
+  cursor: pointer; /* Affiche la petite main */
+} /* Fin des boutons */
+
+button:hover, /* Un bouton survolé... */
+button[aria-pressed="true"] { /* ...ou un bouton activé */
+  background: var(--accent); /* Se remplit de la couleur d'accent */
+  color: var(--fond); /* Et son texte devient noir */
+} /* Fin du bouton actif */
+
+:focus-visible { /* L'élément sélectionné avec la touche Tab */
+  outline: 2px solid var(--accent); /* Contour visible, essentiel pour l'accessibilité */
+  outline-offset: 4px; /* Décale le contour de l'élément */
+} /* Fin du focus */
+
+
+/* ---------- 4. LE MENU ---------- */
+
+.menu { /* La barre en haut de page */
+  display: flex; /* Place les éléments côte à côte */
+  flex-wrap: wrap; /* Passe à la ligne s'il manque de la place */
+  align-items: center; /* Aligne verticalement au centre */
+  gap: 0.75rem 1.5rem; /* Espace entre les lignes, puis entre les colonnes */
+  padding: 1.5rem 0; /* De l'air en haut et en bas */
+} /* Fin du menu */
+
+.menu a { /* Les liens du menu */
+  color: var(--discret); /* En gris, pour rester discrets */
+  text-decoration: none; /* Sans soulignement */
+} /* Fin des liens du menu */
+
+.menu a:hover { /* Un lien du menu survolé */
+  color: var(--texte); /* Il devient blanc */
+} /* Fin du survol */
+
+.menu button { /* Le bouton "Inspecter" */
+  margin-left: auto; /* Prend tout l'espace à gauche : le bouton part à droite */
+} /* Fin du bouton du menu */
+
+
+/* ---------- 5. L'ACCUEIL ---------- */
+
+.accueil { /* La première section : texte + photo */
+  display: grid; /* Active la grille */
+  grid-template-columns: 1fr 16rem; /* Deux colonnes : le reste de la place, puis 16rem */
+  gap: 3rem; /* Espace entre les deux colonnes */
+  align-items: end; /* Aligne le bas du texte avec le bas de la photo */
+  padding: 4rem 0 5rem; /* Haut, côtés, bas */
+} /* Fin de l'accueil */
+
+h1 { /* Le nom, en très grand */
+  font-size: clamp(2.5rem, 10vw, 5.25rem); /* Taille minimum, idéale, maximum */
+  font-stretch: 112.5%; /* Version large de la police */
+  font-weight: 700; /* Gras */
+  line-height: 1.05; /* Lignes serrées, car le texte est grand */
+  letter-spacing: -0.05em; /* Rapproche légèrement les lettres */
+  overflow-wrap: anywhere; /* Coupe un nom trop long plutôt que de déborder */
+} /* Fin du nom */
+
+.metier { /* La ligne sous le nom */
+  margin: 1.5rem 0 1rem; /* Haut, côtés, bas */
+  font-size: 1.125rem; /* Un peu plus grand que le texte normal */
+} /* Fin du métier */
+
+.accroche { /* Le paragraphe de présentation */
+  max-width: 58ch; /* Environ 58 caractères par ligne */
+  color: var(--discret); /* En gris */
+} /* Fin de l'accroche */
+
+.photo { /* La photo de profil */
+  display: block; /* Retire le petit espace sous l'image */
+  width: 100%; /* Remplit sa colonne */
+  height: auto; /* La hauteur suit la largeur */
+  aspect-ratio: 1; /* Reste carrée */
+  object-fit: cover; /* Recadre au lieu de déformer */
+} /* Fin de la photo */
+
+
+/* ---------- 6. LES SECTIONS ---------- */
+
+.section { /* Projets, parcours, compétences... */
+  padding: 2rem 0 4rem; /* Haut, côtés, bas */
+} /* Fin des sections */
+
+h2 { /* Les titres de section */
+  margin-bottom: 1.5rem; /* Espace sous le titre */
+  font-size: 1.5rem; /* Taille du titre */
+  font-stretch: 112.5%; /* Version large de la police */
+  font-weight: 500; /* Graisse moyenne */
+} /* Fin des titres de section */
+
+h2::before { /* Crée un élément décoratif avant le titre */
+  content: ""; /* Obligatoire, même vide, sinon rien ne s'affiche */
+  display: block; /* Se place sur sa propre ligne */
+  width: 5.5rem; /* Largeur de la barre */
+  height: 0.5rem; /* Épaisseur de la barre */
+  margin-bottom: 1rem; /* Espace entre la barre et le titre */
+  background: var(--barre); /* Couleur de la barre */
+} /* Fin de la barre */
+
+h3 { /* Le titre d'un projet ou d'une expérience */
+  font-size: 1rem; /* Taille du titre */
+  font-weight: 600; /* Assez gras */
+} /* Fin des titres de ligne */
+
+.ligne { /* Une ligne : la date (ou catégorie) à gauche, le contenu à droite */
+  display: grid; /* Active la grille */
+  grid-template-columns: 13rem 1fr; /* 13rem pour la date, le reste pour le contenu */
+  gap: 0.25rem 2rem; /* Espace entre les lignes, puis entre les colonnes */
+  padding: 1rem 0; /* De l'air en haut et en bas */
+  border-top: 1px solid var(--trait); /* Fine ligne de séparation */
+} /* Fin d'une ligne */
+
+.repere { /* La colonne de gauche : date ou catégorie */
+  color: var(--discret); /* En gris */
+} /* Fin du repère */
+
+.details { /* La colonne de droite */
+  max-width: 64ch; /* Environ 64 caractères par ligne */
+} /* Fin des détails */
+
+.outils { /* Les technologies d'un projet */
+  color: var(--discret); /* En gris */
+} /* Fin des outils */
+
+
+/* ---------- 7. LES CADRES : pour mettre des projets en valeur ---------- */
+
+.cadres { /* Le conteneur des cadres */
+  display: grid; /* Active la grille */
+  grid-template-columns: 1fr 1fr; /* Deux colonnes de même largeur */
+  gap: 2rem; /* Espace entre les cadres */
+} /* Fin du conteneur */
+
+.cadre { /* Un cadre : une image et un texte */
+  border: 1px solid var(--trait); /* Fine bordure autour du cadre */
+} /* Fin du cadre */
+
+.cadre:hover { /* Un cadre survolé */
+  border-color: var(--accent); /* Sa bordure s'allume */
+} /* Fin du survol */
+
+.apercu { /* L'image du projet */
+  display: block; /* Retire le petit espace sous l'image */
+  width: 100%; /* Remplit la largeur du cadre */
+  height: auto; /* Garde les proportions */
+} /* Fin de l'image */
+
+.legende { /* Le texte du cadre */
+  display: grid; /* Active la grille, pour utiliser gap */
+  gap: 0.75rem; /* Même espace entre chaque élément */
+  align-content: center; /* Centre le texte en hauteur s'il reste de la place */
+  padding: 1.5rem; /* De l'air autour du texte */
+} /* Fin du texte */
+
+.large { /* Un cadre qui prend toute la largeur */
+  display: grid; /* Active la grille */
+  grid-template-columns: 1fr 1fr; /* L'image à gauche, le texte à droite */
+  grid-column: 1 / -1; /* Va de la première à la dernière colonne */
+} /* Fin du cadre large */
+
+
+/* ---------- 8. LE CONTACT ET LE PIED DE PAGE ---------- */
+
+.email { /* L'adresse email et son bouton */
+  display: flex; /* Côte à côte */
+  flex-wrap: wrap; /* Passe à la ligne sur petit écran */
+  align-items: center; /* Centrés verticalement */
+  gap: 1rem; /* Espace entre les deux */
+  margin-bottom: 1.5rem; /* Espace en dessous */
+  font-size: 1.125rem; /* Un peu plus grand */
+} /* Fin de l'email */
+
+.email button { /* Le bouton "Copier" */
+  font-size: 0.875rem; /* Taille normale */
+} /* Fin du bouton copier */
+
+.liens { /* GitHub, LinkedIn... */
+  display: flex; /* Côte à côte */
+  flex-wrap: wrap; /* Passe à la ligne si besoin */
+  gap: 0.5rem 2rem; /* Espace entre les lignes, puis entre les colonnes */
+} /* Fin des liens */
+
+.pied { /* Le pied de page */
+  padding: 1.5rem 0 5rem; /* Haut, côtés, bas (place pour la barre d'inspection) */
+  border-top: 1px solid var(--trait); /* Fine ligne de séparation */
+  color: var(--discret); /* En gris */
+} /* Fin du pied de page */
+
+
+/* ---------- 9. LE MODE INSPECTION (activé par script.js) ---------- */
+
+.inspection main * { /* Tous les éléments du contenu, quand le mode est actif */
+  outline: 1px dashed #666666; /* Montre les "boîtes" invisibles de la page */
+} /* Fin des contours */
+
+.inspection main .cible { /* L'élément sous la souris */
+  outline: 2px solid var(--accent); /* Contour plus épais et coloré */
+} /* Fin de la cible */
+
+.inspecteur { /* La barre d'information en bas de l'écran */
+  position: fixed; /* Reste à l'écran même quand on défile */
+  inset: auto 0 0 0; /* Haut automatique ; collée à droite, en bas et à gauche */
+  padding: 0.75rem 1.25rem; /* Espace intérieur */
+  background: var(--accent); /* Fond bleu-violet */
+  color: var(--fond); /* Texte noir */
+  font-weight: 500; /* Légèrement gras */
+  overflow-wrap: anywhere; /* Coupe les textes trop longs */
+} /* Fin de la barre */
+
+
+/* ---------- 10. LES PETITS ÉCRANS ---------- */
+
+@media (max-width: 44rem) { /* S'applique seulement si l'écran est étroit */
+  .accueil { /* L'accueil sur téléphone */
+    grid-template-columns: 1fr; /* Une seule colonne */
+    gap: 2rem; /* Moins d'espace */
+    padding: 1.5rem 0 3rem; /* Moins d'air */
+  } /* Fin de l'accueil sur téléphone */
+  .photo { /* La photo sur téléphone */
+    width: 9rem; /* Plus petite */
+  } /* Fin de la photo sur téléphone */
+  .ligne { /* Les lignes sur téléphone */
+    grid-template-columns: 1fr; /* La date passe au-dessus du contenu */
+  } /* Fin des lignes sur téléphone */
+  .cadres, /* Les cadres... */
+  .large { /* ...et le cadre large sur téléphone */
+    grid-template-columns: 1fr; /* Une seule colonne */
+  } /* Fin des cadres sur téléphone */
+} /* Fin des petits écrans */
+
+
+/* ---------- 11. LE CONFORT ET L'IMPRESSION ---------- */
+
+@media (prefers-reduced-motion: reduce) { /* Si la personne a demandé moins d'animations */
+  html { /* L'élément racine */
+    scroll-behavior: auto; /* Défilement instantané */
+  } /* Fin de html */
+} /* Fin du confort */
+
+@media print { /* S'applique quand on imprime (Ctrl + P) : la page devient un CV papier */
+  :root { /* On redéfinit les variables */
+    --fond: #ffffff; /* Fond blanc, pour économiser l'encre */
+    --texte: #000000; /* Texte noir */
+    --discret: #444444; /* Gris foncé, lisible sur papier */
+    --trait: #cccccc; /* Lignes gris clair */
+    --accent: #000000; /* Liens en noir */
+  } /* Fin des variables d'impression */
+  body { /* Tout le contenu */
+    font-size: 0.7rem; /* Texte plus petit sur papier */
+    line-height: 1.5; /* Lignes plus serrées */
+  } /* Fin de body */
+  .menu, /* Le menu... */
+  .inspecteur, /* ...la barre d'inspection... */
+  button { /* ...et les boutons... */
+    display: none; /* ...ne servent à rien sur papier */
+  } /* Fin des éléments cachés */
+  .accueil { /* L'accueil sur papier */
+    grid-template-columns: 1fr 8rem; /* Le texte, puis une petite photo */
+    padding: 0 0 1rem; /* Presque pas d'air */
+  } /* Fin de l'accueil */
+  h1 { /* Le nom */
+    font-size: 2.25rem; /* Plus petit sur papier */
+  } /* Fin du nom */
+  h2 { /* Les titres de section */
+    margin-bottom: 0.5rem; /* Moins d'espace en dessous */
+    font-size: 1rem; /* Plus petits */
+    break-after: avoid; /* Ne laisse pas un titre seul en bas de page */
+  } /* Fin des titres */
+  .photo { /* La photo */
+    width: 100%; /* Remplit sa petite colonne */
+  } /* Fin de la photo */
+  .section { /* Les sections */
+    padding: 0.5rem 0; /* Moins d'air */
+  } /* Fin des sections */
+  .ligne { /* Les lignes */
+    grid-template-columns: 11rem 1fr; /* Toujours deux colonnes sur papier */
+    padding: 0.35rem 0; /* Moins d'air */
+    break-inside: avoid; /* Ne coupe pas une ligne entre deux pages */
+  } /* Fin des lignes */
+  .apercu, /* Les images des projets... */
+  .legende .outils { /* ...et le texte gris des cadres */
+    display: none; /* Cachés : un CV papier doit rester court */
+  } /* Fin des éléments cachés dans les cadres */
+  .cadres { /* Le conteneur des cadres */
+    gap: 0.5rem; /* Moins d'espace */
+  } /* Fin du conteneur */
+  .cadre { /* Un cadre */
+    break-inside: avoid; /* Ne coupe pas un cadre entre deux pages */
+  } /* Fin du cadre */
+  .large { /* Le cadre large */
+    grid-template-columns: 1fr; /* Une seule colonne, car l'image est cachée */
+  } /* Fin du cadre large */
+  .legende { /* Le texte d'un cadre */
+    gap: 0.15rem; /* Lignes plus serrées */
+    padding: 0.5rem; /* Moins d'air */
+  } /* Fin du texte */
+  .details { /* La colonne de droite */
+    max-width: none; /* Utilise toute la largeur du papier */
+  } /* Fin des détails */
+  .pied { /* Le pied de page */
+    display: none; /* Inutile sur papier */
+  } /* Fin du pied de page */
+} /* Fin de l'impression */

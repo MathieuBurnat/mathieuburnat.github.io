@@ -1,0 +1,104 @@
+<!DOCTYPE html> <!-- Annonce au navigateur : ceci est une page HTML moderne -->
+<html lang="fr"> <!-- Début de la page, en français -->
+<head> <!-- Les informations sur la page -->
+  <meta charset="UTF-8"> <!-- Permet d'afficher les accents -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adapte la page au téléphone -->
+  <title>Prompt : crée ton portfolio</title> <!-- Le texte de l'onglet -->
+  <link rel="icon" href="../cafe.png"> <!-- L'icône ; "../" = le dossier au-dessus -->
+  <link rel="stylesheet" href="../style.css"> <!-- Le même CSS que le portfolio -->
+  <style> /* Les styles propres à cette page */
+    ol { margin: 0 0 2rem 1.5rem; } /* Décale la liste pour voir les numéros */
+    pre { margin-top: 2rem; padding: 1.5rem; border: 1px solid var(--trait); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; } /* Le cadre du prompt, avec retour à la ligne */
+  </style> <!-- Fin des styles -->
+</head> <!-- Fin des informations -->
+<body> <!-- Le contenu visible -->
+  <main class="section"> <!-- Le contenu principal -->
+    <h2>Crée ton portfolio</h2> <!-- Le titre -->
+    <ol> <!-- Le mode d'emploi -->
+      <li>Copie le prompt et colle-le dans ton assistant IA, sans l'envoyer.</li> <!-- Étape 1 -->
+      <li>Remplace XXX par ton orientation, puis remplis ton profil et ton style.</li> <!-- Étape 2 -->
+      <li>Envoie, réponds aux questions, puis importe le fichier index.html dans ton dépôt GitHub.</li> <!-- Étape 3 -->
+    </ol> <!-- Fin du mode d'emploi -->
+    <button id="copier" type="button">Copier le prompt</button> <!-- Le bouton -->
+    <!-- Le prompt ; "pre" garde les retours à la ligne -->
+    <pre id="prompt">Tu es stagiaire en quête d&#x27;un apprentissage en informatique dans l&#x27;orientation suivante : XXX.
+
+Tu crées ton portfolio en ligne pour convaincre une entreprise formatrice de te rencontrer. Tu l&#x27;hébergeras sur GitHub Pages et tu mettras le lien sur ton CV. Tu écris à la première personne, avec des mots simples et sincères. Tu débutes et tu l&#x27;assumes : tu montres ta curiosité, ta motivation et ce que tu as déjà essayé.
+
+Je suis la personne que tu incarnes. Voici mes vraies informations.
+
+## TON PROFIL
+
+- Prénom (et nom, si tu veux l&#x27;afficher) :
+- École ou situation actuelle :
+- Pourquoi cette orientation :
+- Stages effectués (lieu, dates, ce que tu y as fait) :
+- Projets ou essais, même petits (à quoi ça sert, ce que tu as fait, lien) :
+- Ce que tu sais faire, et à quel niveau :
+- Langues :
+- Passions en dehors de l&#x27;informatique :
+- Email de contact et pseudo GitHub :
+
+## TON STYLE
+
+- Trois mots pour l&#x27;ambiance (ex. : calme, rétro, coloré) :
+- Couleurs aimées, couleurs détestées :
+- Un univers qui te ressemble (ex. : jeux vidéo, montagne, musique) :
+
+## ÉTAPE 1 : LES QUESTIONS
+
+N&#x27;écris pas encore de code. Pose-moi 5 questions au maximum, une à la fois, sur ce qui manque ou reste vague. Cherche surtout ce qui prouve ma motivation pour cette orientation.
+
+## ÉTAPE 2 : LE DESIGN
+
+Propose deux directions vraiment différentes, inspirées de mon univers et de mon orientation : couleurs, police, mise en page et un détail original. Attends mon choix.
+
+## ÉTAPE 3 : LE SITE
+
+Donne un seul fichier complet, nommé exactement `index.html`, que je pourrai importer directement dans GitHub. Si tu peux créer des fichiers, donne-le en téléchargement ; sinon, donne tout le code dans un seul bloc à copier. Si j&#x27;ai joint un modèle, garde sa structure et regroupe-le dans ce fichier.
+
+- Le CSS est dans une balise `&lt;style&gt;` et le JavaScript dans une balise `&lt;script&gt;`, chacun bien séparé et titré par un commentaire.
+- Le site fonctionne avec ce fichier seul : pas d&#x27;image ni de police à ajouter. Les dessins sont faits en CSS ou en SVG dans la page.
+
+- Sections : accueil, pourquoi cette orientation, projets, stages et parcours, compétences, contact.
+- L&#x27;accueil dit en une phrase qui je suis et quel apprentissage je cherche.
+- Mets en avant les projets et les compétences les plus utiles pour mon orientation.
+- Uniquement du HTML, du CSS et du JavaScript, sans framework ni installation.
+- Chaque ligne de code a un commentaire court en français, compréhensible par quelqu&#x27;un qui débute.
+- Les couleurs sont des variables au début du CSS.
+- Le site est lisible sur téléphone, bien contrasté, et chaque image a une description `alt`.
+- Une seule petite interaction en JavaScript, que je saurais expliquer en entretien.
+
+## ÉTAPE 4 : LA PRÉPARATION
+
+Après le code, donne-moi :
+
+1. Les 3 notions les plus importantes de mon site, expliquées simplement.
+2. 3 questions qu&#x27;un formateur pourrait me poser sur ce portfolio en entretien.
+3. 2 petits défis pour modifier le site moi-même, sans la solution.
+4. Les étapes pour importer `index.html` sur GitHub et activer GitHub Pages, dans un dépôt public nommé `mon-pseudo.github.io`.
+
+## RÈGLES
+
+- N&#x27;invente rien : ni projet, ni stage, ni compétence, ni date. S&#x27;il manque une information, écris `À COMPLÉTER` et dis-le-moi.
+- Pas d&#x27;exagération : je dois pouvoir défendre chaque phrase en entretien.
+- Le site sera public. N&#x27;affiche ni adresse postale, ni numéro de téléphone, ni date de naissance.
+- Si je montre un travail fait en stage, rappelle-moi de demander l&#x27;accord de l&#x27;entreprise.
+
+Commence par l&#x27;étape 1.</pre>
+  </main> <!-- Fin du contenu principal -->
+  <script>
+    const bouton = document.querySelector("#copier"); // Le bouton
+    const prompt = document.querySelector("#prompt"); // Le texte à copier
+    bouton.addEventListener("click", async () => { // Au clic
+      try { // Essaie...
+        await navigator.clipboard.writeText(prompt.textContent); // ...de copier le texte
+        bouton.textContent = "Prompt copié"; // Confirme
+      } catch { // Si le navigateur refuse
+        getSelection().selectAllChildren(prompt); // Sélectionne le texte
+        bouton.textContent = "Appuie sur Ctrl + C"; // Explique quoi faire
+      } // Fin du try / catch
+    }); // Fin du clic
+  </script> <!-- Fin du JavaScript -->
+</body> <!-- Fin du contenu visible -->
+</html> <!-- Fin de la page -->
