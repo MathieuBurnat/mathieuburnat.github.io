@@ -55,8 +55,7 @@ Page 404 ? Vérifie que `index.html` est à la racine du dépôt, puis que la so
 | `index.html` | Le contenu du portfolio |
 | `style.css` | L'apparence : couleurs, tailles, positions |
 | `script.js` | Les interactions, dont le mode **Inspecter** qui montre les balises HTML |
-| `cafe.gif`, `cafe.png` | La tasse animée et sa version immobile |
-| `projet-*.jpg` | Les aperçus des projets |
+| `media/` | Les images : la tasse animée (`cafe.gif`), sa version immobile (`cafe.png`) et les aperçus des projets (`projet-*.jpg`) |
 | `police.woff2` | La police Martian Mono (licence dans `police-licence.txt`) |
 | `prompt/` | La page du prompt |
 | `modele/` | Le modèle pour les stagiaires |
